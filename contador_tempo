@@ -38,4 +38,24 @@ module contador_tempo (
         end
     end
 
+    function [3:0] unidade(input [5:0] bin);
+        unidade = bin % 10;
+    endfunction
+
+    function [3:0] dezena(input [5:0] bin);
+        dezena = (bin / 10) % 10;
+    endfunction
+
+    wire [5:0] d1, d2, d3, d4, d5, d6, d7, d8;
+
+    assign d1 = {1'b1, dezena(horas), 1'b0}; // HH (dezena)
+    assign d2 = {1'b1, unidade(horas), 1'b0}; // HH (unidade)
+    assign d3 = {1'b1, dezena(minutos), 1'b0}; // MM (dezena)
+    assign d4 = {1'b1, unidade(minutos), 1'b0}; // MM (unidade)
+    assign d5 = {1'b1, dezena(segundos), 1'b0}; // SS (dezena)
+    assign d6 = {1'b1, unidade(segundos), 1'b0}; // SS (unidade)
+    assign d7 = 6'b000000;
+    assign d8 = 6'b000000;
+
 endmodule
+
