@@ -1,0 +1,41 @@
+module contador_tempo (
+    input wire clk,
+    input wire rst,
+    output reg [5:0] segundos,
+    output reg [5:0] minutos,
+    output reg [4:0] horas
+);
+
+    reg half_sec;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            half_sec <= 0;
+            segundos <= 0;
+            minutos <= 0;
+            horas <= 0;
+        end else begin
+            if (half_sec == 0) begin
+                half_sec <= 1;
+            end else begin
+                half_sec <= 0;
+                if (segundos == 59) begin
+                    segundos <= 0;
+                    if (minutos == 59) begin
+                        minutos <= 0;
+                        if (horas == 23) begin
+                            horas <= 0;
+                        end else begin
+                            horas <= horas + 1;
+                        end
+                    end else begin
+                        minutos <= minutos + 1;
+                    end
+                end else begin
+                    segundos <= segundos + 1;
+                end
+            end
+        end
+    end
+
+endmodule
